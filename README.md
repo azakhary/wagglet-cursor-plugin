@@ -59,7 +59,6 @@ Then try:
 
 - A remote Streamable HTTP MCP connection to `https://wagglet.com/api/mcp`.
 - A focused skill for publishing an exact prompt as an ordinary coworker task.
-- The broader Wagglet MCP safety and workspace workflow.
 
 This repository contains only public plugin configuration, documentation, and
 skills. The hosted Wagglet service is maintained separately.

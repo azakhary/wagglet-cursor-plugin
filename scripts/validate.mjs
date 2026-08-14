@@ -20,7 +20,7 @@ assert.equal(
 );
 
 const skillDirectories = await readdir(new URL("skills/", root));
-assert.deepEqual(skillDirectories.sort(), ["delegate-with-wagglet", "wagglet-mcp"]);
+assert.deepEqual(skillDirectories.sort(), ["delegate-with-wagglet"]);
 for (const directory of skillDirectories) {
   const skill = await read(`skills/${directory}/SKILL.md`);
   assert.match(skill, new RegExp(`^---\\nname: ${directory}\\n`));
@@ -34,10 +34,6 @@ assert.match(delegationSkill, /`publish_draft`/);
 assert.match(delegationSkill, /Preserve the user's prompt exactly/);
 assert.doesNotMatch(delegationSkill, /`delegate_task`/);
 assert.doesNotMatch(delegationSkill, /reserved for/);
-
-const workspaceSkill = await read("skills/wagglet-mcp/SKILL.md");
-assert.match(workspaceSkill, /`create_draft` then `publish_draft`/);
-assert.doesNotMatch(workspaceSkill, /`delegate_task`/);
 
 const trackedText = await Promise.all([
   read("README.md"),

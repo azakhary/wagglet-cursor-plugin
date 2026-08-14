@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Focus the plugin on the Wagglet MCP server and the coworker handoff skill.
+- Remove the broad workspace skill from this use-case-specific package.
+
 ## 0.1.1
 
 - Clarify that coworker handoff uses ordinary Draft creation and publication.

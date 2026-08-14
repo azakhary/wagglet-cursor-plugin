@@ -1,7 +1,7 @@
 {
   "name": "wagglet",
   "displayName": "Wagglet",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Publish an exact AI task for a coworker to claim when you hit your subscription limit, then track it through delivery.",
   "author": {
     "name": "Wagglet"
