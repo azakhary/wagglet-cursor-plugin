@@ -1,8 +1,8 @@
 {
   "name": "wagglet",
   "displayName": "Wagglet",
-  "version": "0.1.0",
-  "description": "Delegate an exact AI task to a coworker when you hit your subscription limit, then track it from claim through delivery.",
+  "version": "0.1.1",
+  "description": "Publish an exact AI task for a coworker to claim when you hit your subscription limit, then track it through delivery.",
   "author": {
     "name": "Wagglet"
   },

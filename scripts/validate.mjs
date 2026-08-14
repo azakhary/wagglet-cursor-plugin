@@ -28,6 +28,17 @@ for (const directory of skillDirectories) {
   assert.doesNotMatch(skill, /tkp_mcp_[A-Za-z0-9_-]{20,}/);
 }
 
+const delegationSkill = await read("skills/delegate-with-wagglet/SKILL.md");
+assert.match(delegationSkill, /`create_draft`/);
+assert.match(delegationSkill, /`publish_draft`/);
+assert.match(delegationSkill, /Preserve the user's prompt exactly/);
+assert.doesNotMatch(delegationSkill, /`delegate_task`/);
+assert.doesNotMatch(delegationSkill, /reserved for/);
+
+const workspaceSkill = await read("skills/wagglet-mcp/SKILL.md");
+assert.match(workspaceSkill, /`create_draft` then `publish_draft`/);
+assert.doesNotMatch(workspaceSkill, /`delegate_task`/);
+
 const trackedText = await Promise.all([
   read("README.md"),
   read("SECURITY.md"),

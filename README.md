@@ -2,8 +2,8 @@
 
 **Hit your AI subscription limit? Delegate the exact task to a coworker.**
 
-Wagglet lets Cursor package your prompt as a team task, reserve it for one
-coworker, and track it from claim through delivery. Each person uses their own
+Wagglet lets Cursor publish your prompt as an ordinary team task so a coworker
+can claim it and carry it through delivery. Each person uses their own
 AI subscription. Wagglet does not share provider accounts, credentials, API
 keys, or subscription access.
 
@@ -11,15 +11,15 @@ keys, or subscription access.
 
 Ask Cursor:
 
-> I have hit my Codex subscription limit. Use Wagglet to delegate the prompt
-> below to Artur in the Token Sharing project:
+> I have hit my Codex subscription limit. Use Wagglet to publish the prompt
+> below as a task in the Token Sharing project so a coworker can claim it:
 >
 > _your exact prompt_
 
-Cursor resolves the coworker and project, then publishes a Wagglet task
-reserved for that person. The coworker claims it, copies the prepared LLM
-instructions into their own agent session, and delivers the result through
-Wagglet.
+Cursor creates a normal Wagglet Draft and publishes it to the team board. A
+coworker claims it, copies the prepared LLM instructions into their own agent
+session, and delivers the result through Wagglet. There is no special
+delegation object or reserved recipient.
 
 ## Requirements
 
@@ -52,13 +52,13 @@ Verify the connection with:
 
 Then try:
 
-> I have hit my subscription limit. Use Wagglet to delegate this prompt to
-> _coworker_ in _project_: _prompt_.
+> I have hit my subscription limit. Use Wagglet to publish this prompt as a
+> task in _project_ so a coworker can claim it: _prompt_.
 
 ## What the plugin contains
 
 - A remote Streamable HTTP MCP connection to `https://wagglet.com/api/mcp`.
-- A focused skill for delegating an exact prompt to a coworker.
+- A focused skill for publishing an exact prompt as an ordinary coworker task.
 - The broader Wagglet MCP safety and workspace workflow.
 
 This repository contains only public plugin configuration, documentation, and

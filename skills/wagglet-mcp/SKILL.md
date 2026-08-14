@@ -17,8 +17,7 @@ The Team must enable MCP Access before a person can create an MCP Connection. Th
 ## Workflow
 
 1. Call `whoami` first. Use its current identity and permissions, plus the current `tools/list` catalog and schemas, as authority.
-2. Discover identifiers with `search_tickets`, `list_stories`, and `list_people`. Continue through cursors until the requested population is complete.
-   Use `list_projects` before creating work when the project is not already unambiguous.
+2. Discover identifiers with `search_tickets`, `list_stories`, and `list_people`. Continue through cursors until the requested population is complete. Ticket search results include their project ids and names.
 3. Read a full record with `get_ticket` or `get_story` before changing it. Keep its `revision`, `detailsRevision`, `orderRevision`, and item revisions for any subsequent mutation.
 4. Use the explicit lifecycle tool matching the intended transition. There is no generic status override.
 5. Give each intended mutation a fresh `operationId`. Reuse that id only when retrying the same mutation after an uncertain network result; the saved result is returned without repeating the action.
@@ -27,8 +26,9 @@ The Team must enable MCP Access before a person can create an MCP Connection. Th
 
 For the product's core coworker handoff, follow the separate
 `delegate-with-wagglet` skill.
-`delegate_task` atomically publishes a runnable prompt reserved for one named
-coworker; it never transfers AI account credentials or subscription access.
+It uses the ordinary `create_draft` then `publish_draft` workflow to put a
+runnable prompt on the team board. A coworker claims it normally; Wagglet never
+transfers AI account credentials or subscription access.
 
 ## Boundaries
 

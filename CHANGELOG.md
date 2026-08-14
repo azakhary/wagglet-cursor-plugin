@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Clarify that coworker handoff uses ordinary Draft creation and publication.
+- Remove the incorrect reserved-recipient and special delegation-action language.
+
 ## 0.1.0
 
 - Connect Cursor to Wagglet's hosted MCP server with a per-user token variable.

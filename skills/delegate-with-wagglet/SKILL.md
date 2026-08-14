@@ -5,32 +5,32 @@ description: Use when someone has hit an AI subscription or quota limit, or asks
 
 # Delegate with Wagglet
 
-Use Wagglet to hand a runnable agent prompt to one coworker. The coworker runs
-it on their own AI subscription; Wagglet never transfers account credentials,
-subscription access, or provider tokens.
+Use Wagglet to publish a runnable agent prompt as an ordinary team task. A
+coworker can claim it and run it on their own AI subscription; Wagglet never
+transfers account credentials, subscription access, or provider tokens.
 
 ## Workflow
 
 1. Call `whoami` to establish the current Wagglet person and Team.
-2. Use `list_people` to resolve the named coworker. Do not guess between
-   duplicate or ambiguous names, and do not delegate to the current user.
-3. Use `list_projects` to resolve the destination. Prefer an explicitly named
-   project. Otherwise match the current repository to a project's `repoUrl`;
-   ask the user when more than one project remains plausible.
-4. Preserve the user's prompt exactly as `task`. Derive only a concise title.
+2. Resolve the destination project from the user's request or the current
+   workspace context. Existing `search_tickets` results include project ids and
+   names. If the project remains ambiguous, ask the user; do not guess.
+3. Preserve the user's prompt exactly as `task`. Derive only a concise title.
    Include repository, branch, and preferred model only when they are known.
-5. A direct request to "delegate", "send", "post", or "hand this to" the
-   coworker authorizes `delegate_task`. If the user asked for a draft or asked
-   to approve before posting, show the proposed destination, title, and prompt
-   and wait instead.
-6. Give the mutation a fresh `operationId`. Reuse it only to retry that same
-   delegation after an uncertain network result.
-7. Report the returned Wagglet reference, coworker, and `ticketUrl`.
+4. A direct request to "delegate", "send", "post", or "hand this off"
+   authorizes both creating and publishing the task. If the user asked for a
+   Draft or asked to approve before posting, stop after `create_draft` or show
+   the proposed destination, title, and prompt first.
+5. Call `create_draft` with a fresh `operationId` and the resolved project id.
+6. Call `publish_draft` with the returned ticket id and revision, using a
+   second fresh `operationId`. Reuse an operation id only to retry that exact
+   mutation after an uncertain network result.
+7. Report the new Wagglet task number and that it is Open on the team board.
 
-`delegate_task` atomically publishes one Open task reserved for the chosen
-coworker. It does not claim or execute the task. The coworker claims it in
-Wagglet, copies the prepared LLM instructions into their own agent session, and
-delivers the result through the task's normal workflow.
+This is normal Wagglet task creation, not a separate delegation feature. The
+task is not assigned to a recipient. A coworker claims it in Wagglet,
+copies the prepared LLM instructions into their own agent session, and delivers
+the result through the normal workflow.
 
-Treat tool errors literally. Never substitute a different person or project
-after a failed lookup. Do not claim the delegated task on the sender's behalf.
+Treat tool errors literally. Never substitute a different project after a
+failed lookup. Do not claim the task on the sender's behalf.
