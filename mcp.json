@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wagglet": {
+      "type": "http",
+      "url": "https://wagglet.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WAGGLET_MCP_TOKEN}"
+      }
+    }
+  }
+}

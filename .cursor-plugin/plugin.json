@@ -1,0 +1,43 @@
+{
+  "name": "wagglet",
+  "displayName": "Wagglet",
+  "version": "0.1.0",
+  "description": "Delegate an exact AI task to a coworker when you hit your subscription limit, then track it from claim through delivery.",
+  "author": {
+    "name": "Wagglet"
+  },
+  "homepage": "https://wagglet.com",
+  "repository": "https://github.com/azakhary/wagglet-cursor-plugin",
+  "license": "MIT",
+  "logo": "assets/wagglet-logo.png",
+  "keywords": [
+    "delegation",
+    "coworker",
+    "agent",
+    "quota",
+    "tasks",
+    "mcp"
+  ],
+  "category": "productivity",
+  "tags": [
+    "task-delegation",
+    "team-workflow",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "WAGGLET_MCP_TOKEN": {
+        "type": "string",
+        "title": "Wagglet MCP token",
+        "description": "Personal tkp_mcp_ token created from Profile > MCP in Wagglet.",
+        "minLength": 20
+      }
+    },
+    "required": [
+      "WAGGLET_MCP_TOKEN"
+    ]
+  }
+}
