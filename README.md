@@ -21,6 +21,12 @@ coworker claims it, copies the prepared LLM instructions into their own agent
 session, and delivers the result through Wagglet. There is no special
 delegation object or reserved recipient.
 
+If that coworker also uses Cursor with this plugin installed, the
+`wagglet-task-handoff` skill handles their side: it reads the bounded task
+context, keeps the read-only credential out of URLs, stays inside the task's
+scope, and waits for the separate **Deliver — copy report prompt** before
+reporting the result.
+
 ## Requirements
 
 - A [Wagglet](https://wagglet.com) account and Team membership.
@@ -58,7 +64,16 @@ Then try:
 ## What the plugin contains
 
 - A remote Streamable HTTP MCP connection to `https://wagglet.com/api/mcp`.
-- A focused skill for publishing an exact prompt as an ordinary coworker task.
+- `delegate-with-wagglet` — publish an exact prompt as an ordinary coworker task
+  when you hit your subscription limit. This is the sending half.
+- `wagglet-task-handoff` — run a task you claimed from a coworker and deliver the
+  result. This is the receiving half, and it mirrors the canonical skill published
+  at <https://wagglet.com/skill.md>.
+
+Both halves matter in Cursor. The person who runs out of quota publishes the task
+here; the coworker who claims it also works in Cursor, pastes the copied
+instructions, and needs the agent to treat the bounded `tkp_read_` credential
+correctly and wait for the separate delivery prompt.
 
 This repository contains only public plugin configuration, documentation, and
 skills. The hosted Wagglet service is maintained separately.

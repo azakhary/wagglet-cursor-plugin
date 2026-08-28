@@ -1,6 +1,6 @@
 {
   "name": "wagglet-cursor-plugin",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "scripts": {
     "test": "node scripts/validate.mjs"

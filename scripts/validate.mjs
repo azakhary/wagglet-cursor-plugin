@@ -20,12 +20,15 @@ assert.equal(
 );
 
 const skillDirectories = await readdir(new URL("skills/", root));
-assert.deepEqual(skillDirectories.sort(), ["delegate-with-wagglet"]);
+assert.deepEqual(skillDirectories.sort(), [
+  "delegate-with-wagglet",
+  "wagglet-task-handoff",
+]);
 for (const directory of skillDirectories) {
   const skill = await read(`skills/${directory}/SKILL.md`);
   assert.match(skill, new RegExp(`^---\\nname: ${directory}\\n`));
   assert.match(skill, /description:/);
-  assert.doesNotMatch(skill, /tkp_mcp_[A-Za-z0-9_-]{20,}/);
+  assert.doesNotMatch(skill, /tkp_(mcp|read|live)_[A-Za-z0-9_-]{20,}/);
 }
 
 const delegationSkill = await read("skills/delegate-with-wagglet/SKILL.md");
@@ -35,6 +38,15 @@ assert.match(delegationSkill, /Preserve the user's prompt exactly/);
 assert.doesNotMatch(delegationSkill, /`delegate_task`/);
 assert.doesNotMatch(delegationSkill, /reserved for/);
 
+const handoffSkill = await read("skills/wagglet-task-handoff/SKILL.md");
+assert.match(handoffSkill, /tkp_read_/);
+assert.match(handoffSkill, /tkp_live_/);
+assert.match(handoffSkill, /Never put the credential in a URL/);
+assert.match(handoffSkill, /read-only/);
+assert.match(handoffSkill, /WAGGLET_MCP_TOKEN/);
+assert.doesNotMatch(handoffSkill, /tkp_read_[A-Za-z0-9_-]{20,}/);
+assert.doesNotMatch(handoffSkill, /tkp_live_[A-Za-z0-9_-]{20,}/);
+
 const trackedText = await Promise.all([
   read("README.md"),
   read("SECURITY.md"),
@@ -42,6 +54,11 @@ const trackedText = await Promise.all([
   read(".cursor-plugin/plugin.json"),
   read("mcp.json"),
 ]);
-assert.doesNotMatch(trackedText.join("\n"), /tkp_mcp_[A-Za-z0-9_-]{20,}/);
+assert.doesNotMatch(
+  trackedText.join("\n"),
+  /tkp_(mcp|read|live)_[A-Za-z0-9_-]{20,}/,
+);
 
-console.log("PASS Wagglet Cursor plugin manifest, MCP variable, skills, and secret hygiene");
+console.log(
+  "PASS Wagglet Cursor plugin manifest, MCP variable, both handoff skills, and secret hygiene",
+);
