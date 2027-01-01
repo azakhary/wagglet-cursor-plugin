@@ -1,40 +1,60 @@
 # Wagglet for Cursor
 
-**Hit your AI subscription limit? Delegate the exact task to a coworker.**
+[Wagglet](https://wagglet.com) is a shared task tracker for people and AI
+agents. This plugin connects Cursor to Wagglet’s hosted MCP server. Ask Cursor
+to find a decision in your team’s meeting transcripts, draft a ticket from it,
+or pick up a fix that came back from review.
 
-Wagglet lets Cursor publish your prompt as an ordinary team task so a coworker
-can claim it and carry it through delivery. Each person uses their own
-AI subscription. Wagglet does not share provider accounts, credentials, API
-keys, or subscription access.
+The included [handoff skill](skills/delegate-with-wagglet/SKILL.md) also lets
+you give a teammate the exact prompt you were working on. They can claim the
+task and continue in Cursor, Claude Code or Codex using their own account.
 
-## The thirty-second workflow
+## Try a task that failed review
 
-Ask Cursor:
+In the [interactive example](https://wagglet.com/how-it-works#example), a
+player reconnects and sees a reward twice. The balance only changed once.
+The first fix passes the reconnect test but fails when the player reopens
+the screen.
 
-> I have hit my Codex subscription limit. Use Wagglet to publish the prompt
-> below as a task in the Token Sharing project so a coworker can claim it:
+Try this in a fresh Cursor chat with a ticket **from your own team**.
+Replace `#123` with its number.
+
+> Read Wagglet ticket #123 and its review history. What did the reviewer
+> see that the original tests missed? Find the decision in our notes or
+> meeting transcripts and link the source. Tell me how to reproduce the
+> failure. Flag anything you couldn’t verify. Leave the ticket unchanged.
+
+## Hand off an exact prompt
+
+For a draft you can check before publishing, replace the project name and
+example prompt below.
+
+> Use Wagglet to create a private draft in the Mobile project. Keep the
+> following prompt verbatim and give me the draft link. Do not publish it.
 >
-> _your exact prompt_
+> Reproduce the repeated reward animation after reconnecting. Leave payout
+> logic unchanged. Test reopening the screen and earning a second, distinct
+> reward. Attach the test output and a recording for QA.
 
-Cursor creates a normal Wagglet Draft and publishes it to the team board. A
-coworker claims it, copies the prepared LLM instructions into their own agent
-session, and delivers the result through Wagglet. There is no special
-delegation object or reserved recipient.
+When you’re ready, ask Cursor to publish that draft. The task opens on the
+team board for a teammate to claim. You can follow the delivery and review
+on the same ticket.
+
+[Compare task trackers for coding agents](https://wagglet.com/compare) or
+[explore the MCP tools and setup guide](https://wagglet.com/docs/mcp).
 
 ## Requirements
 
-- A [Wagglet](https://wagglet.com) account and Team membership.
-- MCP Access enabled for the Team.
-- A personal MCP Connection token from **Profile → MCP** in Wagglet.
+- A [Wagglet](https://wagglet.com) account and team membership.
+- MCP access enabled in team settings.
+- A personal token from **Profile → Connections → LLM tools over MCP** in Wagglet.
 
-The token begins with `tkp_mcp_`, acts as you in one Team, and is reauthorized
-against current membership, roles, permissions, and Team settings on every
-request.
+The token begins with `tkp_mcp_` and acts as you in one team. Wagglet checks
+your current permissions on every request.
 
 ## Install for local testing
 
-Until the Marketplace listing is approved, clone this repository and link it
-into Cursor's local plugin directory:
+Clone this repository and link it into Cursor’s local plugin directory.
 
 ```bash
 git clone https://github.com/azakhary/wagglet-cursor-plugin.git
@@ -43,17 +63,10 @@ ln -s "$(pwd)/wagglet-cursor-plugin" ~/.cursor/plugins/local/wagglet
 ```
 
 Reload Cursor, open **Customize → Plugins → Wagglet → Configure**, and enter
-the MCP token copied from Wagglet. The secret is stored in Cursor's plugin
-configuration; it is never committed to this repository.
+the MCP token copied from Wagglet. Keep the token out of chat and project files.
+Check that Cursor is connected to the right team before creating any tasks.
 
-Verify the connection with:
-
-> Use Wagglet to tell me who I am. Read-only.
-
-Then try:
-
-> I have hit my subscription limit. Use Wagglet to publish this prompt as a
-> task in _project_ so a coworker can claim it: _prompt_.
+> Call Wagglet’s `whoami` tool. Show me the account and team. Make no changes.
 
 ## What the plugin contains
 
@@ -65,7 +78,7 @@ skills. The hosted Wagglet service is maintained separately.
 
 ## Security and privacy
 
-Never commit an MCP token. Revoke a token from **Profile → MCP** in Wagglet if
+Never commit an MCP token. Revoke it from **Profile → Connections → LLM tools over MCP** if
 it is exposed or no longer needed. See [SECURITY.md](SECURITY.md), the
 [Wagglet Privacy Policy](https://wagglet.com/privacy), and
 [Wagglet Terms](https://wagglet.com/terms).

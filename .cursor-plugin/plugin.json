@@ -2,7 +2,7 @@
   "name": "wagglet",
   "displayName": "Wagglet",
   "version": "0.1.2",
-  "description": "Publish an exact AI task for a coworker to claim when you hit your subscription limit, then track it through delivery.",
+  "description": "Connect Cursor to Wagglet via MCP. Draft tasks from meeting notes, hand off exact prompts and check review feedback.",
   "author": {
     "name": "Wagglet"
   },
@@ -32,7 +32,7 @@
       "WAGGLET_MCP_TOKEN": {
         "type": "string",
         "title": "Wagglet MCP token",
-        "description": "Personal tkp_mcp_ token created from Profile > MCP in Wagglet.",
+        "description": "Personal tkp_mcp_ token from Profile > Connections > LLM tools over MCP in Wagglet.",
         "minLength": 20
       }
     },
